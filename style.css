@@ -1,0 +1,261 @@
+/* =========================
+   基礎設定
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: monospace;
+}
+
+body {
+    overflow: hidden;
+    background: #111;
+}
+
+/* =========================
+   首頁
+========================= */
+
+#menu {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(#222, #000);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    z-index: 1000;
+}
+
+.title {
+    font-size: 40px;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+    color: #fff;
+}
+
+.pixelCar {
+    width: 80px;
+    height: 40px;
+    background: red;
+    border: 3px solid white;
+    margin-bottom: 30px;
+    animation: float 1s infinite alternate;
+}
+
+@keyframes float {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-10px); }
+}
+
+#startBtn {
+    padding: 15px 30px;
+    font-size: 20px;
+    background: white;
+    border: none;
+    cursor: pointer;
+}
+
+#bestScore {
+    margin-top: 20px;
+    color: #aaa;
+}
+
+/* =========================
+   倒數
+========================= */
+
+#countdown {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    font-size: 80px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    display: none;
+}
+
+/* =========================
+   遊戲畫面
+========================= */
+
+#game {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: none;
+}
+
+/* 天空 */
+#sky {
+    position: absolute;
+    width: 100%;
+    height: 40%;
+    background: linear-gradient(#87CEEB, #cfefff);
+}
+
+/* 草地 */
+#grassLeft, #grassRight {
+    position: absolute;
+    width: 20%;
+    height: 100%;
+    top: 0;
+    background: #2e7d32;
+}
+
+#grassLeft { left: 0; }
+#grassRight { right: 0; }
+
+/* 道路 */
+#road {
+    position: absolute;
+    width: 60%;
+    height: 100%;
+    left: 20%;
+    background: #444;
+    overflow: hidden;
+}
+
+/* 道路中線 */
+#roadLines {
+    position: absolute;
+    width: 10px;
+    height: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: repeating-linear-gradient(
+        to bottom,
+        white 0px,
+        white 40px,
+        transparent 40px,
+        transparent 80px
+    );
+    animation: roadMove 0.5s linear infinite;
+}
+
+@keyframes roadMove {
+    from { transform: translateX(-50%) translateY(0); }
+    to { transform: translateX(-50%) translateY(80px); }
+}
+
+/* 終點線 */
+#finishLine {
+    position: absolute;
+    width: 100%;
+    height: 20px;
+    background: repeating-linear-gradient(
+        90deg,
+        black 0px,
+        black 10px,
+        white 10px,
+        white 20px
+    );
+    top: 0;
+}
+
+/* =========================
+   玩家車
+========================= */
+
+#playerCar {
+    position: absolute;
+    width: 40px;
+    height: 70px;
+    background: red;
+    border: 3px solid white;
+    left: 50%;
+    bottom: 120px;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+/* 陰影 */
+#playerShadow {
+    position: absolute;
+    width: 50px;
+    height: 20px;
+    background: rgba(0,0,0,0.4);
+    left: 50%;
+    bottom: 110px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+}
+
+/* =========================
+   UI
+========================= */
+
+#topUI {
+    position: absolute;
+    width: 100%;
+    top: 10px;
+    padding: 10px;
+    color: white;
+    z-index: 50;
+}
+
+#progressBox {
+    width: 80%;
+    height: 10px;
+    background: #333;
+    margin: 10px auto;
+}
+
+#progressFill {
+    width: 0%;
+    height: 100%;
+    background: lime;
+}
+
+/* =========================
+   控制按鈕
+========================= */
+
+#controls {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 40px;
+}
+
+#controls button {
+    width: 80px;
+    height: 80px;
+    font-size: 30px;
+    border: none;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border-radius: 10px;
+}
+
+/* =========================
+   結束畫面
+========================= */
+
+#endScreen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+#restartBtn {
+    padding: 15px 30px;
+    font-size: 20px;
+    margin-top: 20px;
+}
